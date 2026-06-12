@@ -1,0 +1,246 @@
+/* ── Tokens ─────────────────────────────────────────── */
+:root {
+  --bg:          #f0f4f8;
+  --surface:     #ffffff;
+  --border:      #dde3ea;
+  --text-primary:#1e2a38;
+  --text-muted:  #6b7a8d;
+  --accent:      #2563eb;
+  --ok:          #16a34a;
+  --warn:        #d97706;
+  --danger:      #dc2626;
+  --radius:      16px;
+  --shadow:      0 2px 12px rgba(0,0,0,.08);
+  --font-body:   'Inter', sans-serif;
+  --font-mono:   'Share Tech Mono', monospace;
+}
+
+/* ── Base ────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  font-family: var(--font-body);
+  color: var(--text-primary);
+  margin: 0;
+  min-height: 100vh;
+}
+
+/* ── Header ──────────────────────────────────────────── */
+.main-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.header-eyebrow {
+  display: block;
+  font-size: .7rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.header-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+/* Status badge */
+.header-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f1f5f9;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 14px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  transition: background .4s;
+}
+
+.header-badge.online .dot  { background: var(--ok); animation: pulse 1.8s infinite; }
+.header-badge.error  .dot  { background: var(--danger); }
+.header-badge.loading .dot { background: var(--warn); }
+
+.badge-label {
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  font-family: var(--font-mono);
+  transition: color .4s;
+}
+
+.header-badge.online  .badge-label { color: var(--ok); }
+.header-badge.error   .badge-label { color: var(--danger); }
+.header-badge.loading .badge-label { color: var(--warn); }
+
+@keyframes pulse {
+  0%,100% { opacity: 1; }
+  50%      { opacity: .4; }
+}
+
+/* ── Card ────────────────────────────────────────────── */
+.monitor-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 2rem 2rem 1.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.card-eyebrow {
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+/* ── Pressure display ────────────────────────────────── */
+.pressure-display {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 1.2rem 1.4rem;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.pressure-value {
+  font-family: var(--font-mono);
+  font-size: 3.6rem;
+  line-height: 1;
+  color: var(--text-primary);
+  letter-spacing: .04em;
+  transition: color .4s, text-shadow .4s, opacity .3s;
+}
+
+.pressure-value.online {
+  color: var(--ok);
+  text-shadow: 0 0 18px rgba(22,163,74,.25);
+}
+
+.pressure-value.critical {
+  color: var(--danger);
+  text-shadow: 0 0 18px rgba(220,38,38,.25);
+}
+
+.pressure-value.loading {
+  opacity: .4;
+}
+
+.pressure-unit {
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  letter-spacing: .1em;
+}
+
+/* ── Spinner ─────────────────────────────────────────── */
+.spinner-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.spinner-label {
+  font-size: .82rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+/* ── Progress ────────────────────────────────────────── */
+.progress-section { display: flex; flex-direction: column; gap: 6px; }
+
+.progress-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: .7rem;
+  color: var(--text-muted);
+}
+
+.progress { background: #e9eef5; border-radius: 999px; overflow: hidden; }
+
+.progress-bar {
+  border-radius: 999px;
+  background: var(--ok);
+}
+
+.progress-bar.critical { background: var(--danger); }
+
+/* ── Meta row ────────────────────────────────────────── */
+.meta-row {
+  display: flex;
+  gap: 1.5rem;
+  padding-top: .4rem;
+  border-top: 1px solid var(--border);
+}
+
+.meta-item { display: flex; flex-direction: column; gap: 2px; }
+
+.meta-label {
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.meta-value {
+  font-family: var(--font-mono);
+  font-size: .88rem;
+  color: var(--text-primary);
+}
+
+/* ── Sync button ─────────────────────────────────────── */
+.btn-sync {
+  width: 100%;
+  padding: .85rem 1rem;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-family: var(--font-mono);
+  font-size: .85rem;
+  letter-spacing: .12em;
+  cursor: pointer;
+  transition: background .2s, transform .1s, box-shadow .2s;
+  box-shadow: 0 2px 8px rgba(37,99,235,.25);
+}
+
+.btn-sync:hover  { background: #1d4ed8; box-shadow: 0 4px 14px rgba(37,99,235,.35); }
+.btn-sync:active { transform: scale(.98); }
+.btn-sync:disabled { background: #93c5fd; cursor: not-allowed; box-shadow: none; }
+
+/* ── Error alert ─────────────────────────────────────── */
+.alert-erro {
+  margin-top: 1rem;
+  background: #fff5f5;
+  border: 1px solid #fecaca;
+  border-radius: var(--radius);
+  padding: 1rem 1.2rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: var(--danger);
+  font-size: .88rem;
+}
+
+.alert-icon { font-size: 1.3rem; line-height: 1.2; }

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Central de Monitoramento – Prensa H5</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Inter:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- Cabeçalho -->
+  <header class="main-header">
+    <div class="container d-flex align-items-center justify-content-between py-3">
+      <div>
+        <span class="header-eyebrow">UNIDADE 04</span>
+        <h1 class="header-title">Central de Monitoramento</h1>
+      </div>
+      <div class="header-badge" id="statusBadge" aria-live="polite">
+        <span class="dot"></span>
+        <span class="badge-label">AGUARDANDO</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container my-5">
+    <div class="row justify-content-center">
+      <div class="col-md-8 col-lg-6">
+
+        <!-- Card Principal -->
+        <div class="monitor-card" role="region" aria-label="Painel do sensor de pressão">
+          <div class="card-eyebrow">SISTEMA HIDRÁULICO · PRENSA-H5</div>
+
+          <!-- Display de Pressão -->
+          <div class="pressure-display" aria-label="Leitura de pressão">
+            <span id="pressureValue" class="pressure-value">---</span>
+            <span class="pressure-unit">BAR</span>
+          </div>
+
+          <!-- Spinner -->
+          <div id="loadingSpinner" class="spinner-wrapper d-none" role="status" aria-label="Sincronizando...">
+            <div class="spinner-border text-primary" style="width:1.6rem;height:1.6rem;"></div>
+            <span class="spinner-label">Sincronizando sensor…</span>
+          </div>
+
+          <!-- Barra de Progresso -->
+          <div class="progress-section">
+            <div class="progress-labels">
+              <span>0 BAR</span>
+              <span>Pressão atual</span>
+              <span>500 BAR</span>
+            </div>
+            <div class="progress" style="height:14px;" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="500" aria-label="Nível de pressão">
+              <div id="pressureBar" class="progress-bar" style="width:0%;transition:width .6s ease,background-color .4s ease;"></div>
+            </div>
+          </div>
+
+          <!-- Metadados -->
+          <div class="meta-row">
+            <div class="meta-item">
+              <span class="meta-label">Última leitura</span>
+              <span id="lastRead" class="meta-value">—</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Sensor ID</span>
+              <span class="meta-value">H5-PRE-01</span>
+            </div>
+          </div>
+
+          <!-- Botão -->
+          <button id="syncBtn" class="btn-sync" onclick="monitorarPressao()" aria-label="Sincronizar leitura do sensor">
+            SINCRONIZAR SENSOR
+          </button>
+        </div>
+
+        <!-- Alerta de Erro -->
+        <div id="errorAlert" class="alert-erro d-none" role="alert" aria-live="assertive">
+          <div class="alert-icon">⚠</div>
+          <div>
+            <strong>Falha de comunicação</strong>
+            <p id="errorMessage" class="mb-0 mt-1"></p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
